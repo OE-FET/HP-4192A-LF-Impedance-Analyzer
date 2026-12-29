@@ -2,11 +2,32 @@
 
 Legacy LabVIEW virtual instruments (VIs) for controlling the Hewlett-Packard 4192A low-frequency (LF) impedance analyzer, used for capacitance and related electrical measurements.
 
-## Historical extraction snapshot
+## Measurement applications
 
-This checkout is an intermediate archival reconstruction of the original LabVIEW libraries. Individual source VI bytes are unchanged, but entrypoint filenames are normalized across successive archive imports. Commit order records the archival reconstruction and source version labels, not original author dates or a proven linear development history. This checkout may not contain a complete application set. Native VI dependencies have not been relinked or tested in LabVIEW.
+| Application | Entry point on `master` | Auxiliary VIs | Original main VI |
+| --- | --- | ---: | --- |
+| Capacitance–frequency (C–F) | [C-F/CF.vi](C-F/CF.vi) | 6 | `CF_May2012.vi` |
+| Capacitance–voltage (C–V) | [C-V/CV.vi](C-V/CV.vi) | 4 | `CV_May_2012.vi` |
+| Capacitance–time (C-Time) | [C-Time/Cap-vs-Time.vi](C-Time/Cap-vs-Time.vi) | 2 | `Cap-vs-Time-19.vi` |
 
-Original LLBs remain available at their exact archived revisions below. The [instrument manual](04192-90011_Impedance_Analyzer_manual.pdf) is unchanged.
+The C–F application includes frequency sweeps at successive applied DC biases, and C–V includes forward and reverse bias sweeps at a selected frequency. C-Time measures capacitance over time. The [HP 4192A instrument manual](04192-90011_Impedance_Analyzer_manual.pdf) remains available.
+
+## Historical VI versions and variants
+
+The consolidated default working tree contains 15 VIs rather than the 45 members of the three later libraries. All 59 byte-distinct VI binaries from the five snapshots (65 member occurrences) are preserved in reachable Git history. Main VIs use stable filenames; the original version label is in each import commit message. Auxiliary filenames, dependencies and all VI bytes are preserved unchanged. Source date labels and version numbers guide the archival order; they are not verified original development dates, and later re-saves of older entries are explicitly identified as such.
+
+- [C–F entrypoint history](https://github.com/OE-FET/HP-4192A-LF-Impedance-Analyzer/commits/master/C-F/CF.vi): six date-labelled LabVIEW 6/7.1-era entries and three later LabVIEW 10 versions, plus helper revisions.
+- [C–V entrypoint history](https://github.com/OE-FET/HP-4192A-LF-Impedance-Analyzer/commits/master/C-V/CV.vi): four early entries and two later LabVIEW 10 copies, plus helper revisions.
+- [C-Time entrypoint history](https://github.com/OE-FET/HP-4192A-LF-Impedance-Analyzer/commits/master/C-Time/Cap-vs-Time.vi): numbered versions 0–19, all saved by the same older LabVIEW writer. Embedded evidence includes filename selection at version 3, another plot label at version 7, estimated scan time and confirmation at version 13, changes in the calculation helper reference at versions 15–16, and initial-point settings at versions 18–19.
+- [historical-higgins](https://github.com/OE-FET/HP-4192A-LF-Impedance-Analyzer/tree/historical-higgins): substitutes Stuart Higgins's independently edited `CV_May_2012_sgh43-edited.vi` at `C-V/CV.vi`. Its diagram and panel records differ from the unedited baseline despite the same writer version. Its annotation notes potential data overwriting during multiple sweeps; a functional fix has not been established.
+- [historical-ctime-dated](https://github.com/OE-FET/HP-4192A-LF-Impedance-Analyzer/tree/historical-ctime-dated): preserves `Cap-vs-Time_03-01-22.vi` at the stable C-Time entrypoint, based on the archive commit for numbered version 6 (closest inspected binary, matching default data). The date label and true chronology are unverified.
+- The unreferenced alternate helper `Calculate-CapOnlymod.vi` is preserved in its own archive commit, omitted from the default working tree because no archived main VI was found referencing it. Its distinct binary is not assumed equivalent to the selected helper.
+
+## Compatibility and dependency relinking
+
+These are archived legacy instrument-control programs, not validated modern LabVIEW applications. The later C–F and C–V libraries include VIs saved in LabVIEW 10.0 and unchanged older VIs; the C-Time library uses the older LabVIEW 6.0 writer. The normalized entrypoint paths do not change embedded binary names, configuration, or references. No inbound calls from the other inventoried VIs to these entrypoints were observed; auxiliary names remain unchanged.
+
+The original C-Time `Cap-vs-Time-19.vi` link records reference `Calculate-CapOnly.vi`, `Read HP4192A Bias.vi` (in the original C–V LLB), and `SecondsTo-HH-MM-SS.vi` (including a path to the former SPA I-vs-Time LLB). Their individual files are available in `C-Time/` and `C-V/`. The later C–F entry has a reference to NI's `compatOverwrite.vi` in the LabVIEW installation. A compatible LabVIEW installation and native dependency relinking or original LLB checkout may be necessary; a mixed older/newer VI set must not be assumed to open in an older LabVIEW version. No native VI Compare, dependency relinking, runtime execution or hardware testing has been performed.
 
 ## Acknowledgments
 
